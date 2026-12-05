@@ -8,6 +8,8 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
+from rate_limit import gate, deadline, CoolingDown
 from urllib import request, parse, error
 
 def normalize(raw):
@@ -28,7 +30,24 @@ def fetch(url, headers=None):
             if parse.urlsplit(newurl).scheme != 'https':
                 raise ValueError('Insecure redirect')
             return super().redirect_request(req,fp,code,msg,hdrs,newurl)
-    return request.build_opener(request.ProxyHandler({}),Redirect()).open(req,timeout=45)
+    host = parse.urlsplit(url).hostname
+    service = {'api.elsevier.com':'elsevier', 'api.wiley.com':'wiley',
+               'api.crossref.org':'crossref'}.get(host, 'springer')
+    class PacedHTTPS(request.HTTPSHandler):
+        def https_open(self, outgoing):
+            gate(service)
+            response = super().https_open(outgoing)
+            try:
+                until = deadline(service, response.status, response.headers, time.time())
+                if until:
+                    gate(service, until=until)
+                if response.status == 429:
+                    raise CoolingDown(f'{service} HTTP 429：冷却已记录，本次下载停止。')
+                return response
+            except BaseException:
+                response.close()
+                raise
+    return request.build_opener(request.ProxyHandler({}),Redirect(),PacedHTTPS()).open(req,timeout=45)
 
 class MissingCredential(ValueError):
     pass
@@ -118,6 +137,8 @@ def run(raw,dest):
         except error.HTTPError as e:
             failures.append('HTTP '+str(e.code))
             if e.code not in (404,406): break
+        except CoolingDown:
+            raise
         except ValueError as e:
             failures.append(str(e))
     raise ValueError('; '.join(failures))

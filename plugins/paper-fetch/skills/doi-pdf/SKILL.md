@@ -9,7 +9,7 @@ description: 给出单独的 DOI 或 DOI 链接时，默认按出版商下载论
 
 Elsevier Article Retrieval API：请求 PDF，使用 ELSEVIER_API_KEY。Wiley TDM API：编码完整 DOI，使用 WILEY_TDM_TOKEN。脚本先读取环境变量，其次读取 macOS 登录钥匙串（服务 doi-pdf:变量名，账户 doi-pdf）。不要把密钥写进技能、下载地址或结果。Springer Nature：优先使用 Crossref 登记的出版商 PDF 链接，其次使用 Nature 或 SpringerLink 的正式 PDF 入口，按开放获取或机构权限获取；这是出版商网页下载方式，不把元数据 API 当作订阅全文接口。
 
-401/403 记录为当前方式未获授权，不推断学校一定未订阅。若 Springer 返回网页、要求机构登录或验证，用浏览器打开 DOI 的正式页面，使用官方 Download PDF 按钮。用户明确限定只走 API 时不得改用网页而不说明。429 停止批次，遵循 Retry-After；不要循环重试。不要把 HTML、摘要、XML 或补充材料作为原文 PDF。文件已存在时核对 DOI、文件头及完整性再复用，不覆盖。
+401/403 记录为当前方式未获授权，不推断学校一定未订阅。若 Springer 返回网页、要求机构登录或验证，用浏览器打开 DOI 的正式页面，使用官方 Download PDF 按钮。用户明确限定只走 API 时不得改用网页而不说明。所有自动请求均走 fetch.py 的跨进程限速器；不要并行改用 curl 或浏览器绕过冷却。429 或本地冷却提示停止该服务批次，遵循 Retry-After；不要循环重试。不要把 HTML、摘要、XML 或补充材料作为原文 PDF。文件已存在时核对 DOI、文件头及完整性再复用，不覆盖。
 
 ## Zotero 补全
 
