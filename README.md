@@ -1,34 +1,33 @@
-# 论文全文下载 · Codex 插件
+# Paper Fetch for Codex — download research PDFs by DOI
 
-在 Codex 对话中发送：
+**English** · [简体中文](docs/README.zh-CN.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md)
 
-> 请从 GitHub 仓库 KevinZhangYY/paper-fetch-codex 安装 paper-fetch@paper-tools 插件。
+Paste a DOI into Codex to download a full-text PDF from Elsevier, Wiley or Springer Nature using your existing access. With Zotero Desktop and the Zotero plugin, you can also fill gaps in a collection: skip papers that already have a PDF and attach verified files to their original records.
 
-Codex 可以代为执行以下命令，用户无需手动打开终端：
+## Install in one message
 
-    codex plugin marketplace add KevinZhangYY/paper-fetch-codex
-    codex plugin add paper-fetch@paper-tools
+> Install paper-fetch@paper-tools from the GitHub repository KevinZhangYY/paper-fetch-codex.
 
-随后打开新的 Codex 聊天。需要 Python 3.9+ 和 Poppler（pdfinfo、pdftotext 在 PATH 中）。macOS 可用 brew install poppler。Windows 如无 python3 命令，请用 py -3；保存目录应支持硬链接，如本机 NTFS。
+Start a new Codex chat after installation. If you prefer the command line:
 
-## 填入自己的 Key
+```sh
+codex plugin marketplace add KevinZhangYY/paper-fetch-codex
+codex plugin add paper-fetch@paper-tools
+```
 
-安装不会弹窗。直接发送 DOI；如果 Elsevier 或 Wiley 缺少对应凭据，窗口只显示该出版商的输入框。点击 **保存并继续下载** 后，插件继续下载同一篇文章。关闭窗口会取消本次下载。已配置对应 Key、下载 Springer Nature 文章或查询配置状态时均不会打开配置窗口。
+## Try it
 
-需要换 Key 时，在聊天里说 **“更换论文下载的 Key”**。设置窗口可更新一项或两项，留空保留原值。请在本机窗口输入密钥，不要发到聊天中。保存只表示已写入系统密钥库，实际访问权限由出版商决定。
+- **One paper:** “Download the full-text PDF for DOI <your DOI> into my Downloads folder.”
+- **One collection:** “In my Zotero collection <collection name>, attach missing full-text PDFs. Skip existing PDFs and list the papers you couldn’t retrieve.”
 
-需要带 tkinter 的桌面 Python。macOS 使用登录钥匙串，Windows/Linux 需要当前 Python 的 keyring 和受支持的系统密钥库。已有环境变量优先。Springer Nature 不需要 Key。卸载不清除用户的系统凭据。
+Crossref identifies the publisher. Paper Fetch uses the Elsevier Article Retrieval API, the Wiley TDM API, or official Springer Nature PDF links. Access depends on the publisher, your subscription or open-access status. Before saving, the plugin checks the PDF structure, first-page DOI or title, page range when available, and evidence of an ending. One-page articles and scans may need manual review.
 
-## 使用
+## Keys and setup
 
-- “下载 DOI <论文 DOI> 的完整 PDF。”
-- “检查论文下载插件配置。”
-- 配合 Zotero Desktop 和 Zotero 插件：“给 Zotero 的 指定分类补全文，跳过已有正文。” 
+Installation opens no window. If a download needs a missing Elsevier or Wiley key, enter it in the local dialog and choose **保存并继续下载** (Save and continue). The same download resumes. Springer Nature needs no plugin key. To rotate a key, ask Codex to open the Paper Fetch key settings. Never paste keys into chat.
 
-默认下载到当前工作目录，也可指定目录。通过 Crossref 获取 DOI 的出版商信息，再从对应出版商下载。文件须通过 PDF、题名或 DOI、页码及文末检查方可自动保存。单页短文、扫描件等可能需要人工核验。只在明确要求时写入 Zotero。插件不含任何用户的密钥、文献库或论文。卸载插件不会自动删除系统钥匙串内的凭据。
+Requires desktop Python 3.9+ with Tkinter, Poppler (`pdfinfo` and `pdftotext` on PATH), and a destination that supports hard links. On macOS, keys are stored in the login Keychain; Windows and Linux require Python `keyring` and a supported system vault. Environment variables take precedence. Uninstalling leaves stored keys in place.
 
-## 请求频率
+## Batch downloads and rate limits
 
-同一系统用户的插件进程共享限速。Wiley 默认每分钟 5 次，Elsevier 12 次，Springer Nature 6 次，Crossref 20 次；请求均匀间隔，重定向也计入原服务。它们是插件的保守默认值，不代表账户配额。可用环境变量 PAPER_FETCH_WILEY_RPM、PAPER_FETCH_ELSEVIER_RPM、PAPER_FETCH_SPRINGER_RPM、PAPER_FETCH_CROSSREF_RPM 进一步调低为正整数。
-
-收到 HTTP 429 即停止，不自动重试，至少冷却 10 分钟；更长的 Retry-After 或 Elsevier 配额重置时间优先。冷却跨重启保留。限速数据库只记录服务名称和时间，不记录 DOI 或 Key。其他设备、系统用户或独立下载工具的流量不在本插件的统计范围内。
+The defaults are 5 requests/min for Wiley, 12 for Elsevier, 6 for Springer Nature and 20 for Crossref. Processes under the same OS user share these limits. HTTP 429 stops requests to that service for at least ten minutes; a later retry or quota-reset time takes precedence, even after restart. To reduce a limit, set `PAPER_FETCH_<SERVICE>_RPM` to a lower positive integer (e.g. `PAPER_FETCH_WILEY_RPM=2`). Other users, tools and devices are counted separately by the plugin.
