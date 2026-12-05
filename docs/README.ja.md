@@ -19,7 +19,7 @@ codex plugin add paper-fetch@paper-tools
 
 Codex に「DOI <論文の DOI> の全文 XML をダウンロードして」と伝えてください。既定は PDF です。両方を指定すれば別々に保存できます。XML には配布元が提供する節、段落、参考文献、表が保持され、AI で読みたい箇所を抽出しやすくなります。
 
-Elsevier は登録済みのキーで Article Retrieval API に全文 XML を要求します。Wiley や Springer Nature など他の出版社については、Europe PMC で DOI に一致する公開 JATS 全文を検索します。収録状況と版は論文によって異なります。DOI と構造化された本文を照合し、メタデータや抄録、PDF からの変換結果は代用しません。XML のみなら Poppler は不要です。Europe PMC は既定で毎分12リクエストまでです。
+Elsevier は登録済みのキーで Article Retrieval API に全文 XML を要求します。Springer Nature は設定済みの Open Access キーと契約済みの TDM キーを順に試し、次に Europe PMC を検索します。`--format xml --springer-api oa` または `tdm` を指定すると公式 API のみを使い、キーがない場合は入力画面が開きます。Wiley など他の出版社については、Europe PMC で DOI に一致する公開 JATS 全文を検索します。収録状況と版は論文によって異なります。DOI と構造化された本文を照合し、メタデータや抄録、PDF からの変換結果は代用しません。XML のみなら Poppler は不要です。Europe PMC は既定で毎分12リクエストまでです。
 
 ## 使い方
 
@@ -30,7 +30,7 @@ Crossref で出版社を特定し、Elsevier Article Retrieval API、Wiley TDM A
 
 ## キーの設定と動作環境
 
-インストール時には設定画面は開きません。Elsevier または Wiley のキーが必要で未設定の場合だけ、ダウンロード中に入力画面が開きます。**保存并继续下载**（保存してダウンロードを続行）を押すと、同じ論文の取得が再開します。Springer Nature 用のキーは不要です。変更するには Codex に「Paper Fetch のキー設定を開いて」と伝えてください。キーはチャットに貼り付けないでください。
+インストール時には設定画面は開きません。Elsevier または Wiley のキーが必要で未設定の場合だけ、ダウンロード中に入力画面が開きます。**保存并继续下载**（保存してダウンロードを続行）を押すと、同じ論文の取得が再開します。Springer Nature の PDF にキーは不要です。変更するには Codex に「Paper Fetch のキー設定を開いて」と伝えてください。キーはチャットに貼り付けないでください。
 
 Tkinter を含むデスクトップ版 Python 3.9 以降、PATH 上の Poppler（`pdfinfo`、`pdftotext`）、ハードリンクを使える保存先が必要です。macOS ではログインキーチェーンを使用します。Windows と Linux では Python の `keyring` と対応するシステムの資格情報ストアが必要です。環境変数が優先され、アンインストール後も保存したキーは残ります。
 

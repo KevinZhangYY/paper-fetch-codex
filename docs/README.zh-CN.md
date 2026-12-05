@@ -19,7 +19,7 @@ codex plugin add paper-fetch@paper-tools
 
 对 Codex 说：“下载 DOI <论文 DOI> 的全文 XML。”只给 DOI 仍默认下载 PDF，也可以明确要求两种格式分别保存。XML 保留来源提供的章节、段落、参考文献和表格，便于按章节提取原文供 AI 阅读。
 
-Elsevier 使用现有 Key 请求 Article Retrieval API 的全文 XML。Wiley、Springer Nature 等其他出版商通过 DOI 在 Europe PMC 查找开放的 JATS 全文，覆盖范围和版本因文章而异。插件核对 DOI 和结构化正文，不把元数据、摘要或从 PDF 转换的文本当作原始 XML。仅下载 XML 无需 Poppler；Europe PMC 默认每分钟最多请求 12 次。
+Elsevier 使用现有 Key 请求 Article Retrieval API 的全文 XML。Springer Nature 优先使用已配置的 Open Access Key 和有协议授权的 TDM Key，再查 Europe PMC。指定 `--format xml --springer-api oa` 或 `tdm` 时只用该官方接口，缺 Key 时弹窗。其他出版商（如 Wiley）通过 DOI 在 Europe PMC 查找开放的 JATS 全文，覆盖范围和版本因文章而异。插件核对 DOI 和结构化正文，不把元数据、摘要或从 PDF 转换的文本当作原始 XML。仅下载 XML 无需 Poppler；Europe PMC 默认每分钟最多请求 12 次。
 
 ## 用法示例
 
@@ -30,7 +30,7 @@ Elsevier 使用现有 Key 请求 Article Retrieval API 的全文 XML。Wiley、S
 
 ## Key 与运行环境
 
-安装不弹窗。仅当下载缺少对应的 Elsevier 或 Wiley Key 时，才弹出本机窗口；点击 **保存并继续下载** 即可继续同一篇。Springer Nature 无需配置 Key。要主动更换，可对 Codex 说“更换论文下载的 Key”。不要把 Key 发到聊天中。
+安装不弹窗。仅当下载缺少对应的 Elsevier 或 Wiley Key 时，才弹出本机窗口；点击 **保存并继续下载** 即可继续同一篇。Springer Nature PDF 无需配置 Key。要主动更换，可对 Codex 说“更换论文下载的 Key”。不要把 Key 发到聊天中。
 
 需要带 Tkinter 的桌面 Python 3.9+、可在 PATH 中找到的 Poppler（`pdfinfo` 和 `pdftotext`），以及支持硬链接的保存目录。macOS 使用登录钥匙串；Windows 和 Linux 需要 Python 的 `keyring` 和受支持的系统密钥库。环境变量优先；卸载不会删除已保存的凭据。
 

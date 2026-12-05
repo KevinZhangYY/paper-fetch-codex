@@ -4,7 +4,7 @@ import os
 import sys
 import tkinter as tk
 from tkinter import ttk
-from configure import NAMES, save
+from configure import NAMES, LABELS, save
 
 class Settings:
     def __init__(self, root, writer=save, publisher=None):
@@ -20,14 +20,14 @@ class Settings:
         ttk.Label(box, text=("本次下载需要以下 Key。保存后将自动继续。" if publisher else "只填写要更新的 Key。留空会保留原有配置。")).grid(sticky="w", pady=(6, 14))
         self.fields = {}
         for i, (pub, name) in enumerate([(publisher, NAMES[publisher])] if publisher else NAMES.items()):
-            label = ("Elsevier API Key" if pub=="elsevier" else "Wiley TDM Token")
+            label = LABELS[name]
             if os.environ.get(name):
                 label += "（当前环境变量优先）"
             ttk.Label(box, text=label).grid(row=2+2*i, column=0, sticky="w")
             field = ttk.Entry(box, width=52, show="•", exportselection=False)
             field.grid(row=3+2*i, column=0, sticky="ew", pady=(4,12))
             self.fields[name] = field
-        ttk.Label(box,text="密钥保存在本机系统密钥库。Springer Nature 无需填写。").grid(sticky="w")
+        ttk.Label(box,text="密钥保存在本机系统密钥库。Springer PDF 无需 Key。").grid(sticky="w")
         self.message = tk.StringVar()
         ttk.Label(box,textvariable=self.message,wraplength=450).grid(sticky="w",pady=(8,2))
         actions=ttk.Frame(box); actions.grid(sticky="e")
@@ -42,7 +42,7 @@ class Settings:
         for name, field in self.fields.items():
             value=field.get().strip()
             if not value:continue
-            label="Elsevier" if name==NAMES["elsevier"] else "Wiley"
+            label=LABELS[name]
             if any(ch.isspace() or not ch.isprintable() for ch in value):
                 self.message.set(" ".join(done)+f" {label} 未保存：请检查是否包含空格或换行。");return
             try:self.writer(name,value)

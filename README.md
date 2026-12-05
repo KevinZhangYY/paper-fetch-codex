@@ -19,7 +19,7 @@ codex plugin add paper-fetch@paper-tools
 
 Ask Codex: “Download the full-text XML for DOI <your DOI>.” PDF remains the default; request both formats to get separate files. XML preserves the sections, paragraphs, references and tables supplied by the source, making it easier to extract passages for AI-assisted reading.
 
-For Elsevier, the plugin requests full-text XML through the Article Retrieval API using your key. For other publishers, including Wiley and Springer Nature, it looks for open JATS XML in Europe PMC by DOI. Coverage and versions vary. The downloader checks the article DOI and structured body; metadata, abstracts and PDF conversions are not substitutes. XML alone needs no Poppler. Europe PMC is limited to 12 requests/min by default.
+For Elsevier, the plugin requests full-text XML through the Article Retrieval API using your key. Springer Nature first tries configured Open Access and licensed TDM keys, then Europe PMC. Request the official source with `--format xml --springer-api oa` or `tdm`: a missing key opens local settings, and the source never switches. For other publishers, including Wiley, it looks for open JATS XML in Europe PMC by DOI. Coverage and versions vary. The downloader checks the article DOI and structured body; metadata, abstracts and PDF conversions are not substitutes. XML alone needs no Poppler. Europe PMC is limited to 12 requests/min by default.
 
 ## Try it
 
@@ -30,7 +30,7 @@ Crossref identifies the publisher. Paper Fetch uses the Elsevier Article Retriev
 
 ## Keys and setup
 
-Installation opens no window. If a download needs a missing Elsevier or Wiley key, enter it in the local dialog and choose **保存并继续下载** (Save and continue). The same download resumes. Springer Nature needs no plugin key. To rotate a key, ask Codex to open the Paper Fetch key settings. Never paste keys into chat.
+Installation opens no window. If a download needs a missing Elsevier or Wiley key, enter it in the local dialog and choose **保存并继续下载** (Save and continue). The same download resumes. Springer Nature PDF downloads need no plugin key. To rotate a key, ask Codex to open the Paper Fetch key settings. Never paste keys into chat.
 
 Requires desktop Python 3.9+ with Tkinter, Poppler (`pdfinfo` and `pdftotext` on PATH), and a destination that supports hard links. On macOS, keys are stored in the login Keychain; Windows and Linux require Python `keyring` and a supported system vault. Environment variables take precedence. Uninstalling leaves stored keys in place.
 

@@ -19,7 +19,7 @@ codex plugin add paper-fetch@paper-tools
 
 Codex에 “DOI <논문 DOI>의 전문 XML을 다운로드해 줘”라고 요청하세요. 기본 형식은 PDF이며 두 형식을 요청하면 각각 저장합니다. XML은 원본에 포함된 절, 문단, 참고문헌, 표 구조를 유지하므로 AI로 읽을 구절을 추출하기 쉽습니다.
 
-Elsevier 논문은 등록한 키로 Article Retrieval API에 전문 XML을 요청합니다. Wiley와 Springer Nature를 비롯한 다른 출판사의 경우 Europe PMC에서 DOI에 해당하는 공개 JATS 전문을 찾습니다. 제공 여부와 버전은 논문마다 다릅니다. DOI와 구조화된 본문을 확인하며 메타데이터, 초록 또는 PDF 변환본을 원본 XML로 대체하지 않습니다. XML만 다운로드할 때는 Poppler가 필요하지 않습니다. Europe PMC의 기본 한도는 분당 12회입니다.
+Elsevier 논문은 등록한 키로 Article Retrieval API에 전문 XML을 요청합니다. Springer Nature는 설정된 Open Access 키와 계약된 TDM 키를 차례로 시도한 뒤 Europe PMC를 조회합니다. `--format xml --springer-api oa` 또는 `tdm`을 지정하면 해당 공식 API만 사용하며 키가 없을 때 입력 창이 열립니다. Wiley를 비롯한 다른 출판사의 경우 Europe PMC에서 DOI에 해당하는 공개 JATS 전문을 찾습니다. 제공 여부와 버전은 논문마다 다릅니다. DOI와 구조화된 본문을 확인하며 메타데이터, 초록 또는 PDF 변환본을 원본 XML로 대체하지 않습니다. XML만 다운로드할 때는 Poppler가 필요하지 않습니다. Europe PMC의 기본 한도는 분당 12회입니다.
 
 ## 사용 예시
 
@@ -30,7 +30,7 @@ Crossref에서 출판사를 확인한 뒤 Elsevier Article Retrieval API, Wiley 
 
 ## 키 설정과 실행 환경
 
-설치할 때는 설정 창이 열리지 않습니다. 논문을 받을 때 해당 Elsevier 또는 Wiley 키가 없으면 로컬 입력 창이 열립니다. **保存并继续下载**(저장 후 다운로드 계속)를 누르면 같은 논문의 다운로드가 이어집니다. Springer Nature에는 별도 키가 필요하지 않습니다. 키를 바꾸려면 Codex에 “Paper Fetch 키 설정을 열어 줘”라고 요청하세요. 키를 채팅에 붙여 넣지 마세요.
+설치할 때는 설정 창이 열리지 않습니다. 논문을 받을 때 해당 Elsevier 또는 Wiley 키가 없으면 로컬 입력 창이 열립니다. **保存并继续下载**(저장 후 다운로드 계속)를 누르면 같은 논문의 다운로드가 이어집니다. Springer Nature PDF에는 별도 키가 필요하지 않습니다. 키를 바꾸려면 Codex에 “Paper Fetch 키 설정을 열어 줘”라고 요청하세요. 키를 채팅에 붙여 넣지 마세요.
 
 Tkinter가 포함된 데스크톱 Python 3.9 이상, PATH에서 실행할 수 있는 Poppler(`pdfinfo`, `pdftotext`), 하드 링크를 지원하는 저장 경로가 필요합니다. macOS는 로그인 키체인을 사용합니다. Windows와 Linux에는 Python `keyring`과 호환되는 시스템 자격 증명 저장소가 필요합니다. 환경 변수가 우선하며, 플러그인을 삭제해도 저장한 키는 남습니다.
 

@@ -5,7 +5,7 @@ description: 给出单独的 DOI 或 DOI 链接时，默认下载论文原文 PD
 
 用户需要设置或更新 Key 时，使用本插件 setup 技能打开本机图形窗口；不能读取用户输入或让用户将密钥发到聊天中。仅查询状态时使用 configure.py status。环境变量优先于系统密钥库。独立下载不依赖 Zotero。安装时不运行设置。下载脚本自行识别出版商，缺 Key 时等待对应窗口保存，随后继续当前 DOI；不要另开设置窗口或重复启动下载。关闭窗口即取消，批量任务本轮跳过同一出版商剩余缺 Key 项。已有 Key 但收到 401/403 时，不自动要求更换。批量下载按顺序运行，避免重复弹窗。
 
-XML：运行同一条下载命令并加 `--format xml`。PDF 和 XML 都需要时分别运行，分别报告结果。仅 XML 不依赖 Poppler；Elsevier 请求带 Key 的 FULL XML，其他出版商按 DOI 查 Europe PMC 开放全文。说明实际来源，不将开放库版本称为出版社定稿。不以元数据、摘要或 PDF 转换结果代替原始 XML。用户限制来源时遵守限制，Zotero 补 PDF 不将 XML 计为已有 PDF。
+XML：运行同一条下载命令并加 `--format xml`。PDF 和 XML 都需要时分别运行，分别报告结果。仅 XML 不依赖 Poppler；Elsevier 请求带 Key 的 FULL XML，Springer 优先使用已配置的 OA 和有协议授权的 TDM Key，未配置或无匹配时再查 Europe PMC。用户指定 Springer 官方 OA/TDM 时加 `--springer-api oa` 或 `tdm`，缺对应 Key 时按需弹窗，绝不切换来源；只指定官方来源时先尝试 OA。其他出版商按 DOI 查 Europe PMC 开放全文。说明实际来源，不将开放库版本称为出版社定稿。不以元数据、摘要或 PDF 转换结果代替原始 XML。用户限制来源时遵守限制，Zotero 补 PDF 不将 XML 计为已有 PDF。
 
 从本技能目录运行 `python3 scripts/fetch.py 'DOI' --out '目标目录'`。默认保存到当前工作目录，回报实际文件链接。脚本按 Crossref 的文章记录识别出版商，使用本机直连网络；使用机构订阅时在校园网或学校授权的网络环境中运行。网络被沙箱限制时申请该次网络访问。
 

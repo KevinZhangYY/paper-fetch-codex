@@ -27,6 +27,8 @@ def fetch(url, headers=None):
         req.add_unredirected_header(k,v)
     class Redirect(request.HTTPRedirectHandler):
         def redirect_request(self, req, fp, code, msg, hdrs, newurl):
+            if parse.urlsplit(req.full_url).hostname == 'api.springernature.com':
+                raise ValueError('Springer API redirect refused')
             if parse.urlsplit(newurl).scheme != 'https':
                 raise ValueError('Insecure redirect')
             return super().redirect_request(req,fp,code,msg,hdrs,newurl)
@@ -147,11 +149,17 @@ if __name__=='__main__':
     ap.add_argument('doi')
     ap.add_argument('--out',type=Path,default=Path.cwd())
     ap.add_argument('--format',choices=['pdf','xml'],default='pdf')
+    ap.add_argument('--springer-api',choices=['auto','oa','tdm'],default='auto')
     a=ap.parse_args()
+    if a.springer_api != 'auto' and a.format != 'xml': ap.error('--springer-api requires --format xml')
     try:
         if a.format == "xml":
             from fulltext_xml import run_xml
-            run_xml(normalize(a.doi), a.out, fetch, download_key)
+            def optional(pub):
+                from configure import NAMES
+                try: return secret(NAMES[pub])
+                except MissingCredential: return None
+            run_xml(normalize(a.doi), a.out, fetch, download_key, optional, a.springer_api)
         else:
             run(a.doi,a.out)
     except (OSError,ValueError,KeyError) as e: sys.exit(str(e))

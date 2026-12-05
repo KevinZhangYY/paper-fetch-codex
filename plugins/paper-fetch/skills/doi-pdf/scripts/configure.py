@@ -1,7 +1,8 @@
 """Private, interactive publisher credential setup; never accepts keys as arguments."""
 import argparse, re, subprocess, getpass, os, shutil, sys
 from pathlib import Path
-NAMES = {'elsevier':'ELSEVIER_API_KEY', 'wiley':'WILEY_TDM_TOKEN'}
+NAMES = {'elsevier':'ELSEVIER_API_KEY', 'wiley':'WILEY_TDM_TOKEN', 'springer_oa':'SPRINGER_OA_API_KEY', 'springer_tdm':'SPRINGER_TDM_API_KEY'}
+LABELS = dict(zip(NAMES.values(), ['Elsevier API Key','Wiley TDM Token','Springer Nature Open Access API Key','Springer Nature TDM Key / Metric']))
 
 def save(name, value):
     service='doi-pdf:'+name
@@ -13,7 +14,7 @@ def save(name, value):
             raise ValueError('没有可确认的系统密钥库；请改用环境变量 '+name)
         keyring.set_password(service,'doi-pdf',value);return
     # Use the same Keychain client as the downloader. Credentials go to stdin, never argv.
-    if not re.fullmatch(r'[A-Za-z0-9_.-]+',value) or not re.fullmatch(r'[A-Z0-9_]+',name):
+    if not re.fullmatch(r'[A-Za-z0-9_./-]+',value) or not re.fullmatch(r'[A-Z0-9_]+',name):
         raise ValueError('无效的出版商 Key 格式')
     command=f'add-generic-password -U -a doi-pdf -s {service} -w {value}\n'
     proc=subprocess.run(['/usr/bin/security','-i'],input=command,text=True,capture_output=True,timeout=60)
