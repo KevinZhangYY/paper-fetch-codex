@@ -6,6 +6,8 @@
 
 要查题录，可说“用 Springer Metadata API 查询 DOI …”，或使用 `--format metadata`。插件使用独立的本机 Metadata Key 配置，返回 DOI 匹配的题录 JSON，不作为全文。
 
+也可让插件按 DOI 为 Zotero 个人库中已有的期刊论文补齐空缺题录字段，保留已有值。
+
 ## 一句话安装
 
 > 请从 GitHub 仓库 KevinZhangYY/paper-fetch-codex 安装 paper-fetch@paper-tools 插件。

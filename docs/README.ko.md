@@ -6,6 +6,8 @@ Codex에 DOI를 보내면 구독 또는 오픈 액세스로 열람할 수 있는
 
 Springer Nature 서지 정보는 `--format metadata`로 조회합니다. 별도로 설정한 Metadata API 키를 사용해 DOI가 일치하는 JSON 레코드를 저장합니다. 전문은 아닙니다.
 
+Zotero 개인 라이브러리에서 DOI가 일치하는 기존 학술지 논문의 빈 서지 필드만 채울 수 있습니다.
+
 ## 대화로 설치하기
 
 > GitHub 저장소 KevinZhangYY/paper-fetch-codex에서 paper-fetch@paper-tools 플러그인을 설치해 줘.

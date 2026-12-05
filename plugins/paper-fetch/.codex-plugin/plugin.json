@@ -1,6 +1,6 @@
 {
   "name": "paper-fetch",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Download verified full-text PDFs or structured XML by DOI using your own publisher credentials; optionally attach to matching Zotero items.",
   "skills": "./skills/",
   "interface": {

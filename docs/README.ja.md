@@ -6,6 +6,8 @@ Codex に DOI を送ると、契約やオープンアクセスの範囲で Elsev
 
 Springer Nature の書誌情報を取得するには `--format metadata` を指定します。専用の Metadata API キーで DOI が一致する JSON レコードを保存します。全文ではありません。
 
+Zotero の個人ライブラリにある雑誌論文について、DOI が一致する Springer の書誌情報で空欄のみを補完できます。
+
 ## チャットからインストール
 
 > GitHub リポジトリ KevinZhangYY/paper-fetch-codex から paper-fetch@paper-tools をインストールしてください。
