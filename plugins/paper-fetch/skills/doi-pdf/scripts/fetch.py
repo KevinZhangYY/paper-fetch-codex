@@ -32,7 +32,7 @@ def fetch(url, headers=None):
             return super().redirect_request(req,fp,code,msg,hdrs,newurl)
     host = parse.urlsplit(url).hostname
     service = {'api.elsevier.com':'elsevier', 'api.wiley.com':'wiley',
-               'api.crossref.org':'crossref'}.get(host, 'springer')
+               'www.ebi.ac.uk':'europepmc', 'api.crossref.org':'crossref'}.get(host, 'springer')
     class PacedHTTPS(request.HTTPSHandler):
         def https_open(self, outgoing):
             gate(service)
@@ -146,6 +146,12 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser()
     ap.add_argument('doi')
     ap.add_argument('--out',type=Path,default=Path.cwd())
+    ap.add_argument('--format',choices=['pdf','xml'],default='pdf')
     a=ap.parse_args()
-    try: run(a.doi,a.out)
+    try:
+        if a.format == "xml":
+            from fulltext_xml import run_xml
+            run_xml(normalize(a.doi), a.out, fetch, download_key)
+        else:
+            run(a.doi,a.out)
     except (OSError,ValueError,KeyError) as e: sys.exit(str(e))

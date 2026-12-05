@@ -6,7 +6,7 @@ import time
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-RPM = {'wiley': 5, 'elsevier': 12, 'springer': 6, 'crossref': 20}
+RPM = {'wiley': 5, 'elsevier': 12, 'springer': 6, 'crossref': 20, 'europepmc': 12}
 
 class CoolingDown(ValueError):
     pass

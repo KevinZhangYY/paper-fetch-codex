@@ -1,4 +1,4 @@
-# Paper Fetch: Codex에서 DOI로 논문 전문 PDF 다운로드
+# Paper Fetch: Codex에서 DOI로 논문 전문 PDF 및 XML 다운로드
 
 [English](../README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어**
 
@@ -14,6 +14,12 @@ Codex에 DOI를 보내면 구독 또는 오픈 액세스로 열람할 수 있는
 codex plugin marketplace add KevinZhangYY/paper-fetch-codex
 codex plugin add paper-fetch@paper-tools
 ```
+
+## AI 읽기를 위한 구조화 XML
+
+Codex에 “DOI <논문 DOI>의 전문 XML을 다운로드해 줘”라고 요청하세요. 기본 형식은 PDF이며 두 형식을 요청하면 각각 저장합니다. XML은 원본에 포함된 절, 문단, 참고문헌, 표 구조를 유지하므로 AI로 읽을 구절을 추출하기 쉽습니다.
+
+Elsevier 논문은 등록한 키로 Article Retrieval API에 전문 XML을 요청합니다. Wiley와 Springer Nature를 비롯한 다른 출판사의 경우 Europe PMC에서 DOI에 해당하는 공개 JATS 전문을 찾습니다. 제공 여부와 버전은 논문마다 다릅니다. DOI와 구조화된 본문을 확인하며 메타데이터, 초록 또는 PDF 변환본을 원본 XML로 대체하지 않습니다. XML만 다운로드할 때는 Poppler가 필요하지 않습니다. Europe PMC의 기본 한도는 분당 12회입니다.
 
 ## 사용 예시
 

@@ -1,4 +1,4 @@
-# Paper Fetch for Codex — download research PDFs by DOI
+# Paper Fetch for Codex — download research PDFs and full-text XML by DOI
 
 **English** · [简体中文](docs/README.zh-CN.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md)
 
@@ -14,6 +14,12 @@ Start a new Codex chat after installation. If you prefer the command line:
 codex plugin marketplace add KevinZhangYY/paper-fetch-codex
 codex plugin add paper-fetch@paper-tools
 ```
+
+## Structured XML for AI reading
+
+Ask Codex: “Download the full-text XML for DOI <your DOI>.” PDF remains the default; request both formats to get separate files. XML preserves the sections, paragraphs, references and tables supplied by the source, making it easier to extract passages for AI-assisted reading.
+
+For Elsevier, the plugin requests full-text XML through the Article Retrieval API using your key. For other publishers, including Wiley and Springer Nature, it looks for open JATS XML in Europe PMC by DOI. Coverage and versions vary. The downloader checks the article DOI and structured body; metadata, abstracts and PDF conversions are not substitutes. XML alone needs no Poppler. Europe PMC is limited to 12 requests/min by default.
 
 ## Try it
 

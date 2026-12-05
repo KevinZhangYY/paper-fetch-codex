@@ -1,4 +1,4 @@
-# Paper Fetch：在 Codex 中按 DOI 下载论文全文 PDF
+# Paper Fetch：在 Codex 中按 DOI 下载论文全文 PDF 和 XML
 
 [English](../README.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md)
 
@@ -14,6 +14,12 @@
 codex plugin marketplace add KevinZhangYY/paper-fetch-codex
 codex plugin add paper-fetch@paper-tools
 ```
+
+## 为 AI 阅读下载结构化 XML
+
+对 Codex 说：“下载 DOI <论文 DOI> 的全文 XML。”只给 DOI 仍默认下载 PDF，也可以明确要求两种格式分别保存。XML 保留来源提供的章节、段落、参考文献和表格，便于按章节提取原文供 AI 阅读。
+
+Elsevier 使用现有 Key 请求 Article Retrieval API 的全文 XML。Wiley、Springer Nature 等其他出版商通过 DOI 在 Europe PMC 查找开放的 JATS 全文，覆盖范围和版本因文章而异。插件核对 DOI 和结构化正文，不把元数据、摘要或从 PDF 转换的文本当作原始 XML。仅下载 XML 无需 Poppler；Europe PMC 默认每分钟最多请求 12 次。
 
 ## 用法示例
 

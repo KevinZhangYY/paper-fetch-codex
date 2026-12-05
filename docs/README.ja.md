@@ -1,4 +1,4 @@
-# Paper Fetch：Codex で DOI から論文の全文 PDF を取得
+# Paper Fetch：Codex で DOI から論文の全文 PDF と XML を取得
 
 [English](../README.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md)
 
@@ -14,6 +14,12 @@ Codex に DOI を送ると、契約やオープンアクセスの範囲で Elsev
 codex plugin marketplace add KevinZhangYY/paper-fetch-codex
 codex plugin add paper-fetch@paper-tools
 ```
+
+## AI で読むための構造化 XML
+
+Codex に「DOI <論文の DOI> の全文 XML をダウンロードして」と伝えてください。既定は PDF です。両方を指定すれば別々に保存できます。XML には配布元が提供する節、段落、参考文献、表が保持され、AI で読みたい箇所を抽出しやすくなります。
+
+Elsevier は登録済みのキーで Article Retrieval API に全文 XML を要求します。Wiley や Springer Nature など他の出版社については、Europe PMC で DOI に一致する公開 JATS 全文を検索します。収録状況と版は論文によって異なります。DOI と構造化された本文を照合し、メタデータや抄録、PDF からの変換結果は代用しません。XML のみなら Poppler は不要です。Europe PMC は既定で毎分12リクエストまでです。
 
 ## 使い方
 
