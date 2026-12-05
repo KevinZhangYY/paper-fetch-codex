@@ -30,13 +30,18 @@ def fetch(url, headers=None):
             return super().redirect_request(req,fp,code,msg,hdrs,newurl)
     return request.build_opener(request.ProxyHandler({}),Redirect()).open(req,timeout=45)
 
+class MissingCredential(ValueError):
+    pass
+
 def secret(name):
     if os.getenv(name):
         return os.environ[name]
     if sys.platform == 'darwin':
         p = subprocess.run(['/usr/bin/security','find-generic-password','-s','doi-pdf:'+name,'-a','doi-pdf','-w'],capture_output=True,text=True)
-        if p.returncode == 0:
+        if p.returncode == 0 and p.stdout.strip():
             return p.stdout.strip()
+        if p.returncode not in (0, 44):  # errSecItemNotFound maps to 44
+            raise ValueError('无法读取系统钥匙串，请解锁或允许访问后重试。')
     if sys.platform != 'darwin':
         try:
             import keyring
@@ -44,7 +49,22 @@ def secret(name):
                 v=keyring.get_password('doi-pdf:'+name,'doi-pdf')
                 if v:return v
         except ImportError:pass
-    raise ValueError('Missing credential: '+name+' (configure.py or environment)')
+    raise MissingCredential('Missing credential: '+name)
+
+def download_key(publisher):
+    from configure import NAMES
+    name = NAMES[publisher]
+    try:
+        return secret(name)
+    except MissingCredential:
+        pass
+    gui = Path(__file__).with_name('settings_gui.py')
+    result = subprocess.run([sys.executable, '-B', str(gui), '--publisher', publisher])
+    if result.returncode == 2:
+        raise ValueError('已取消配置，本次下载已停止。')
+    if result.returncode:
+        raise ValueError('无法打开本机密钥窗口，请检查桌面会话和 tkinter。')
+    return secret(name)
 
 def route(doi):
     enc=parse.quote(doi,safe='')
@@ -54,9 +74,9 @@ def route(doi):
     hosts={parse.urlsplit(l['URL']).hostname for l in links}
     pub=meta.get('publisher','').lower()
     if 'elsevier' in pub or 'api.elsevier.com' in hosts:
-        return meta, [('Elsevier','https://api.elsevier.com/content/article/doi/'+parse.quote(doi,safe='/'),{'Accept':'application/pdf','X-ELS-APIKey':secret('ELSEVIER_API_KEY')})]
+        return meta, [('Elsevier','https://api.elsevier.com/content/article/doi/'+parse.quote(doi,safe='/'),{'Accept':'application/pdf','X-ELS-APIKey':download_key('elsevier')})]
     if 'wiley' in pub or 'api.wiley.com' in hosts:
-        return meta, [('Wiley','https://api.wiley.com/onlinelibrary/tdm/v1/articles/'+enc,{'Wiley-TDM-Client-Token':secret('WILEY_TDM_TOKEN')})]
+        return meta, [('Wiley','https://api.wiley.com/onlinelibrary/tdm/v1/articles/'+enc,{'Wiley-TDM-Client-Token':download_key('wiley')})]
     official={'link.springer.com','www.nature.com','nature.com','rdcu.be','link.springernature.com'}
     if 'springer' in pub or 'nature publishing' in pub or hosts & official:
         urls=[l['URL'] for l in links if l.get('content-type')=='application/pdf' and parse.urlsplit(l['URL']).hostname in official]

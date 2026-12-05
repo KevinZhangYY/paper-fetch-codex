@@ -1,6 +1,6 @@
 {
   "name": "paper-fetch",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Download verified full-text PDFs by DOI using your own publisher credentials; optionally attach to matching Zotero items.",
   "skills": "./skills/",
   "interface": {
@@ -8,14 +8,9 @@
     "shortDescription": "输入 DOI，核验并下载正式全文，也可补齐 Zotero 附件。",
     "category": "Productivity",
     "defaultPrompt": [
-      "打开论文下载的 Key 配置窗口",
       "按 DOI 下载论文全文",
-      "给指定 Zotero 分类补齐正文 PDF"
+      "给指定 Zotero 分类补齐正文 PDF",
+      "更换论文下载的 Key"
     ]
-  },
-  "extensions": {
-    "com.openai": {
-      "onboardingSkill": "./skills/setup/SKILL.md"
-    }
   }
 }

@@ -2,7 +2,7 @@
 
 在 Codex 对话中发送：
 
-> 请从 GitHub 仓库 KevinZhangYY/paper-fetch-codex 安装 paper-fetch@paper-tools 插件，安装后打开 Key 配置窗口。
+> 请从 GitHub 仓库 KevinZhangYY/paper-fetch-codex 安装 paper-fetch@paper-tools 插件。
 
 Codex 可以代为执行以下命令，用户无需手动打开终端：
 
@@ -13,7 +13,9 @@ Codex 可以代为执行以下命令，用户无需手动打开终端：
 
 ## 填入自己的 Key
 
-安装后在 Codex 插件页选择 **设置 / Set up**，或在聊天里说 **“打开论文下载的 Key 配置窗口”**。在本机窗口填写 Elsevier API Key、Wiley TDM Token，点击 **保存配置**。可以只填一项，留空不会删除已有密钥；保存表示本机写入成功，实际访问权限在下载时验证。不需要在终端输入 Key，也不要把 Key 发给聊天。
+安装不会弹窗。直接发送 DOI；如果 Elsevier 或 Wiley 缺少对应凭据，窗口只显示该出版商的输入框。点击 **保存并继续下载** 后，插件继续下载同一篇文章。关闭窗口会取消本次下载。已配置对应 Key、下载 Springer Nature 文章或查询配置状态时均不会打开配置窗口。
+
+需要换 Key 时，在聊天里说 **“更换论文下载的 Key”**。设置窗口可更新一项或两项，留空保留原值。请在本机窗口输入密钥，不要发到聊天中。保存只表示已写入系统密钥库，实际访问权限由出版商决定。
 
 需要带 tkinter 的桌面 Python。macOS 使用登录钥匙串，Windows/Linux 需要当前 Python 的 keyring 和受支持的系统密钥库。已有环境变量优先。Springer Nature 不需要 Key。卸载不清除用户的系统凭据。
 
