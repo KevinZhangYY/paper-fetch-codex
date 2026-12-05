@@ -4,6 +4,8 @@
 
 Paste a DOI into Codex to download a full-text PDF from Elsevier, Wiley or Springer Nature using your existing access. With Zotero Desktop and the Zotero plugin, you can also fill gaps in a collection: skip papers that already have a PDF and attach verified files to their original records.
 
+For Springer Nature bibliographic metadata, ask “Get the Springer metadata for DOI …” or use `--format metadata`. A separate local Metadata API Key field is used. The result is a DOI-matched JSON record, not full text.
+
 ## Install in one message
 
 > Install paper-fetch@paper-tools from the GitHub repository KevinZhangYY/paper-fetch-codex.

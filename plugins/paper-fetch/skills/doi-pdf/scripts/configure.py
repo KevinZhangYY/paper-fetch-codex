@@ -1,8 +1,8 @@
 """Private, interactive publisher credential setup; never accepts keys as arguments."""
 import argparse, re, subprocess, getpass, os, shutil, sys
 from pathlib import Path
-NAMES = {'elsevier':'ELSEVIER_API_KEY', 'wiley':'WILEY_TDM_TOKEN', 'springer_oa':'SPRINGER_OA_API_KEY', 'springer_tdm':'SPRINGER_TDM_API_KEY'}
-LABELS = dict(zip(NAMES.values(), ['Elsevier API Key','Wiley TDM Token','Springer Nature Open Access API Key','Springer Nature TDM Key / Metric']))
+NAMES = {'elsevier':'ELSEVIER_API_KEY', 'wiley':'WILEY_TDM_TOKEN', 'springer_oa':'SPRINGER_OA_API_KEY', 'springer_tdm':'SPRINGER_TDM_API_KEY', 'springer_meta':'SPRINGER_METADATA_API_KEY'}
+LABELS = dict(zip(NAMES.values(), ['Elsevier API Key','Wiley TDM Token','Springer Nature Open Access API Key','Springer Nature TDM Key / Metric','Springer Nature Metadata API Key']))
 
 def save(name, value):
     service='doi-pdf:'+name

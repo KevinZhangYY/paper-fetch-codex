@@ -1,6 +1,6 @@
 {
   "name": "paper-fetch",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Download verified full-text PDFs or structured XML by DOI using your own publisher credentials; optionally attach to matching Zotero items.",
   "skills": "./skills/",
   "interface": {
@@ -10,6 +10,7 @@
     "defaultPrompt": [
       "按 DOI 下载论文全文 PDF 或 XML",
       "给指定 Zotero 分类补齐正文 PDF",
+      "按 DOI 查询 Springer Nature 题录",
       "更换论文下载的 Key"
     ]
   }

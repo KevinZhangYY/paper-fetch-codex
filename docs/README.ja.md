@@ -4,6 +4,8 @@
 
 Codex に DOI を送ると、契約やオープンアクセスの範囲で Elsevier、Wiley、Springer Nature の論文をダウンロードできます。Zotero Desktop と Zotero プラグインを併用すれば、指定したコレクションのうち本文 PDF がない文献だけを対象に、確認済みの PDF を元のアイテムに添付できます。
 
+Springer Nature の書誌情報を取得するには `--format metadata` を指定します。専用の Metadata API キーで DOI が一致する JSON レコードを保存します。全文ではありません。
+
 ## チャットからインストール
 
 > GitHub リポジトリ KevinZhangYY/paper-fetch-codex から paper-fetch@paper-tools をインストールしてください。

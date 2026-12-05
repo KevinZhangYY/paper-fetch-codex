@@ -148,12 +148,15 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser()
     ap.add_argument('doi')
     ap.add_argument('--out',type=Path,default=Path.cwd())
-    ap.add_argument('--format',choices=['pdf','xml'],default='pdf')
+    ap.add_argument('--format',choices=['pdf','xml','metadata'],default='pdf')
     ap.add_argument('--springer-api',choices=['auto','oa','tdm'],default='auto')
     a=ap.parse_args()
     if a.springer_api != 'auto' and a.format != 'xml': ap.error('--springer-api requires --format xml')
     try:
-        if a.format == "xml":
+        if a.format == "metadata":
+            from springer_metadata import run_metadata
+            run_metadata(normalize(a.doi), a.out, fetch, download_key)
+        elif a.format == "xml":
             from fulltext_xml import run_xml
             def optional(pub):
                 from configure import NAMES

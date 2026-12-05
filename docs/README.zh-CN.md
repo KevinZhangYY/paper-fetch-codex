@@ -4,6 +4,8 @@
 
 把 DOI 发给 Codex，即可用已有访问权限从 Elsevier、Wiley 或 Springer Nature 下载论文。配合 Zotero Desktop 和 Zotero 插件，还可以为指定分类补齐缺失的正文 PDF：已有正文的跳过，核验通过的附件挂回原条目。
 
+要查题录，可说“用 Springer Metadata API 查询 DOI …”，或使用 `--format metadata`。插件使用独立的本机 Metadata Key 配置，返回 DOI 匹配的题录 JSON，不作为全文。
+
 ## 一句话安装
 
 > 请从 GitHub 仓库 KevinZhangYY/paper-fetch-codex 安装 paper-fetch@paper-tools 插件。

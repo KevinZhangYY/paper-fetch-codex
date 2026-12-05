@@ -4,6 +4,8 @@
 
 Codex에 DOI를 보내면 구독 또는 오픈 액세스로 열람할 수 있는 Elsevier, Wiley, Springer Nature 논문을 내려받을 수 있습니다. Zotero Desktop 및 Zotero 플러그인과 함께 사용하면 지정한 컬렉션에서 본문 PDF가 없는 항목만 찾아 검증한 파일을 원래 서지 항목에 첨부합니다.
 
+Springer Nature 서지 정보는 `--format metadata`로 조회합니다. 별도로 설정한 Metadata API 키를 사용해 DOI가 일치하는 JSON 레코드를 저장합니다. 전문은 아닙니다.
+
 ## 대화로 설치하기
 
 > GitHub 저장소 KevinZhangYY/paper-fetch-codex에서 paper-fetch@paper-tools 플러그인을 설치해 줘.
